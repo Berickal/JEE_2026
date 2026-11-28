@@ -1,0 +1,9 @@
+<%-- Bouton « Ajouter au panier » pour le produit ${p} : POST vers PanierServlet --%>
+<c:if test="${p.enStock}">
+    <form method="post" action="<c:url value='/panier'/>" class="en-ligne">
+        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="id" value="${p.id}">
+        <input type="hidden" name="retour" value="/produits">
+        <button class="petit">Ajouter au panier</button>
+    </form>
+</c:if>

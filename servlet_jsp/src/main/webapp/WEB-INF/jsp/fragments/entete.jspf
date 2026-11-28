@@ -1,0 +1,48 @@
+<%--
+  Fragment commun inclus avec la DIRECTIVE include (§ 3.2) :
+      <%@ include file="/WEB-INF/jsp/fragments/entete.jspf" %>
+  Le texte de ce fichier est copié dans la page AVANT la traduction en servlet.
+  Variable attendue : ${titre} (définie par la page avec <c:set>).
+--%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<fmt:setLocale value="fr_FR"/>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${titre}"/> — Gestion de produits</title>
+    <link rel="stylesheet" href="<c:url value='/resources/css/style.css'/>">
+</head>
+<body>
+<header class="barre">
+    <a class="marque" href="<c:url value='/produits'/>">UVBF <span>Produits</span></a>
+    <nav>
+        <a href="<c:url value='/produits'/>">Catalogue</a>
+        <a href="<c:url value='/panier'/>">Panier
+            <%-- Inclusion DYNAMIQUE (action jsp:include) : exécutée à chaque requête --%>
+            <jsp:include page="/WEB-INF/jsp/fragments/panier-resume.jsp"/></a>
+        <a href="<c:url value='/demos'/>">Démos du cours</a>
+    </nav>
+    <div class="compte">
+        <c:choose>
+            <c:when test="${not empty sessionScope.utilisateur}">
+                <span><c:out value="${sessionScope.utilisateur.nomComplet}"/>
+                    <small>(${sessionScope.utilisateur.role})</small></span>
+                <form method="post" action="<c:url value='/deconnexion'/>">
+                    <button class="lien">Déconnexion</button>
+                </form>
+            </c:when>
+            <c:otherwise>
+                <a class="bouton" href="<c:url value='/connexion'/>">Connexion</a>
+            </c:otherwise>
+        </c:choose>
+    </div>
+</header>
+<main>
+    <%-- Message « flash » : affiché une fois puis supprimé de la session --%>
+    <c:if test="${not empty sessionScope.flash}">
+        <p class="flash"><c:out value="${sessionScope.flash}"/></p>
+        <c:remove var="flash" scope="session"/>
+    </c:if>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Projet d'illustration de la Partie 2 : Servlets et JSP -->
+    <groupId>bf.uvbf.jee</groupId>
+    <artifactId>gestion-produits</artifactId>
+    <version>1.0.0</version>
+    <packaging>war</packaging>
+    <name>Gestion de produits (Servlet / JSP)</name>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jetty.version>12.1.15</jetty.version>
+        <jetty.port>8080</jetty.port>
+    </properties>
+
+    <dependencies>
+        <!-- Toutes les API Jakarta EE 11. Portée "provided" : l'implémentation
+             est fournie par le serveur à l'exécution (voir diapo « Environnement »). -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>11.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>gestion-produits</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+
+            <!-- Serveur Jetty embarqué pour lancer l'application sans installation :
+                 mvn jetty:run  puis  http://localhost:8080/gestion-produits/ -->
+            <plugin>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
+                <version>${jetty.version}</version>
+                <configuration>
+                    <webApp>
+                        <contextPath>/gestion-produits</contextPath>
+                    </webApp>
+                    <httpConnector>
+                        <!-- autre port : mvn jetty:run -Djetty.port=8081 -->
+                        <port>${jetty.port}</port>
+                    </httpConnector>
+                    <scan>2</scan>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

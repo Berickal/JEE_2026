@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Descripteur de déploiement (§ 2.5).
+  Les autres servlets utilisent l'annotation @WebServlet ; ProduitServlet est
+  volontairement déclarée ici pour montrer la configuration XML équivalente.
+-->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+           https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
+    <display-name>Gestion de produits — Servlet / JSP</display-name>
+
+    <!-- Encodage des paramètres reçus et des réponses (évite les problèmes d'accents) -->
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
+
+    <!-- Déclaration d'une servlet : nom logique + classe complètement qualifiée -->
+    <servlet>
+        <servlet-name>ProduitServlet</servlet-name>
+        <servlet-class>bf.uvbf.produits.web.ProduitServlet</servlet-class>
+        <!-- Paramètres lus dans init() avec getInitParameter("...") -->
+        <init-param>
+            <param-name>devise</param-name>
+            <param-value>FCFA</param-value>
+        </init-param>
+        <init-param>
+            <param-name>donnees-demo</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <!-- Instanciée au démarrage du conteneur (sinon : à la première requête) -->
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <!-- Association du nom logique à une URL -->
+    <servlet-mapping>
+        <servlet-name>ProduitServlet</servlet-name>
+        <url-pattern>/produits</url-pattern>
+    </servlet-mapping>
+
+    <!-- Sessions : 30 minutes d'inactivité, cookie JSESSIONID inaccessible au JavaScript -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- Les fragments .jspf inclus par directive n'ont pas de directive page :
+         on déclare ici leur encodage (sinon ISO-8859-1 par défaut → accents cassés). -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Pages d'erreur : une JSP avec isErrorPage="true" -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/jsp/erreur.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/jsp/erreur.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/jsp/erreur.jsp</location>
+    </error-page>
+</web-app>

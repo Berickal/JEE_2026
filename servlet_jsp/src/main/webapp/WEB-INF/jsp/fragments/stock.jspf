@@ -1,0 +1,6 @@
+<%-- Badge de stock pour le produit ${p} (fragment inclus par directive) --%>
+<c:choose>
+    <c:when test="${p.stock == 0}"><span class="badge rupture">Rupture</span></c:when>
+    <c:when test="${p.stock < 5}"><span class="badge faible">Plus que ${p.stock}</span></c:when>
+    <c:otherwise><span class="badge ok">En stock (${p.stock})</span></c:otherwise>
+</c:choose>
