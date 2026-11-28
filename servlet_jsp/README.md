@@ -7,8 +7,6 @@
 ![JSTL](https://img.shields.io/badge/JSTL-3.0-0B6FB8)
 ![Maven](https://img.shields.io/badge/Maven-3.9.9-C71A36?logo=apachemaven&logoColor=white)
 ![Jetty](https://img.shields.io/badge/Jetty-12.1-FC390E)
-![Cours](https://img.shields.io/badge/Cours%20JEE-Partie%202-1F3A68)
-![Langue](https://img.shields.io/badge/langue-fran%C3%A7ais-lightgrey)
 
 Projet d'illustration de la **Partie 2 du cours JEE (UVBF)** : une petite plateforme de
 gestion de produits construite uniquement avec des **Servlets**, des **JSP**, l'**EL** et la **JSTL**

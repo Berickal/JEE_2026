@@ -12,7 +12,7 @@ lancer, la lire, la modifier, et chaque README indique où se trouve chaque noti
 
 | Partie du cours | Projet | Sujet | Technologies |
 |---|---|---|---|
-| Partie 2 — Servlets et JSP | [`servlet_jsp/`](servlet_jsp/) | Plateforme simple de gestion de produits | Servlet 6.1, JSP, EL, JSTL |
+| Partie 2 : Servlets et JSP | [`servlet_jsp/`](servlet_jsp/) | Plateforme simple de gestion de produits | Servlet 6.1, JSP, EL, JSTL |
 
 D'autres projets seront ajoutés au fil du cours pour les parties suivantes.
 
