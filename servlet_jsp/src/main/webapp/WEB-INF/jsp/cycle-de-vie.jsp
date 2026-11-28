@@ -8,14 +8,14 @@
 <p>Actualisez cette page (F5) plusieurs fois, puis ouvrez-la dans un autre navigateur.</p>
 
 <ol class="etapes">
-    <li><strong>Chargement</strong> de la classe — à la première requête (pas de <code>loadOnStartup</code>)</li>
-    <li><strong>Instanciation</strong> — constructeur appelé à <code>${heureConstruction}</code> (une seule fois)</li>
-    <li><strong>Initialisation</strong> — <code>init()</code> appelé à <code>${heureInit}</code> (une seule fois)</li>
-    <li><strong>Service</strong> — <code>service()</code> appelé <strong>${appels}</strong> fois, une par requête</li>
-    <li><strong>Destruction</strong> — <code>destroy()</code> sera appelé à l'arrêt (voir la console du serveur)</li>
+    <li><strong>Chargement</strong> de la classe : à la première requête (pas de <code>loadOnStartup</code>)</li>
+    <li><strong>Instanciation</strong> : constructeur appelé à <code>${heureConstruction}</code> (une seule fois)</li>
+    <li><strong>Initialisation</strong> : <code>init()</code> appelé à <code>${heureInit}</code> (une seule fois)</li>
+    <li><strong>Service</strong> : <code>service()</code> appelé <strong>${appels}</strong> fois, une par requête</li>
+    <li><strong>Destruction</strong> : <code>destroy()</code> sera appelé à l'arrêt (voir la console du serveur)</li>
 </ol>
 
-<p>Identifiant de l'instance : <code>@${instance}</code> — il ne change jamais :
+<p>Identifiant de l'instance : <code>@${instance}</code> il ne change jamais :
     <strong>une seule instance</strong> sert toutes les requêtes.</p>
 
 <h2>10 derniers appels</h2>

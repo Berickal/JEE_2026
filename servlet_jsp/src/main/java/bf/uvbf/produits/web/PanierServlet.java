@@ -12,6 +12,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,7 +23,10 @@ import java.util.Optional;
  *
  * Contrairement à un cookie (texte, 4 Ko max, côté client), la session peut
  * contenir n'importe quel objet Java : ici une Map<idProduit, quantité>.
- * Chaque visiteur a son propre panier, même sans être connecté.
+ * Chaque navigateur a son propre panier.
+ *
+ * Actions (POST) : ajouter, retirer, vider, et terminer qui détruit la session
+ * avec invalidate().
  */
 @WebServlet("/panier")
 public class PanierServlet extends HttpServlet {
@@ -46,11 +50,20 @@ public class PanierServlet extends HttpServlet {
         }
         req.setAttribute("lignes", lignes);
         req.setAttribute("total", total);
+
+        // Informations sur la session, affichées sous le panier
+        HttpSession session = req.getSession();
+        req.setAttribute("sessionCreation", new Date(session.getCreationTime()));
+        req.setAttribute("sessionDernierAcces", new Date(session.getLastAccessedTime()));
         Vues.afficher(req, resp, "panier");
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        if ("terminer".equals(req.getParameter("action"))) {
+            terminerSession(req, resp);
+            return;
+        }
         HttpSession session = req.getSession();          // crée la session si nécessaire
         Map<Long, Integer> panier = panier(session);
         String action = req.getParameter("action");
@@ -82,6 +95,23 @@ public class PanierServlet extends HttpServlet {
         // Pour « ajouter », on revient sur la page d'origine si elle est indiquée
         String retour = req.getParameter("retour");
         Vues.rediriger(req, resp, retour != null && retour.startsWith("/") ? retour : "/panier");
+    }
+
+    /**
+     * Termine la session : invalidate() détruit la session et TOUS ses attributs
+     * (panier, message flash...). C'est ce que fait une déconnexion.
+     * getSession(false) renvoie la session existante sans en créer une si elle n'existe pas.
+     */
+    private void terminerSession(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        HttpSession session = req.getSession(false);
+        String ancienId = session == null ? null : session.getId();
+        if (session != null) {
+            session.invalidate();
+        }
+        // flash() appelle getSession() : une NOUVELLE session est créée, avec un nouvel identifiant
+        Vues.flash(req, "Session terminée" + (ancienId == null ? "" : " (ancien identifiant : " + ancienId + ")")
+                + ". Le panier est vide et une nouvelle session a été créée.");
+        Vues.rediriger(req, resp, "/panier");
     }
 
     /** Récupère (ou crée) le panier stocké dans la session. */

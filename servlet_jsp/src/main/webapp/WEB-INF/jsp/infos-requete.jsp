@@ -24,7 +24,7 @@
             </c:forEach>
         </table>
 
-        <h2>Paramètres — <code>getParameterValues()</code></h2>
+        <h2>Paramètres : <code>getParameterValues()</code></h2>
         <c:choose>
             <c:when test="${empty parametres}"><p class="vide">Aucun paramètre.</p></c:when>
             <c:otherwise>
@@ -41,7 +41,7 @@
     </section>
 
     <section>
-        <h2>En-têtes — <code>getHeader()</code></h2>
+        <h2>En-têtes : <code>getHeader()</code></h2>
         <table class="tableau compact">
             <c:forEach var="e" items="${entetes}">
                 <tr><td><code><c:out value="${e.key}"/></code></td><td class="coupe"><c:out value="${e.value}"/></td></tr>

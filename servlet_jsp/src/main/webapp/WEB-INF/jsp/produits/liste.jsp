@@ -15,9 +15,7 @@
 
 <div class="titre-page">
     <h1>Catalogue des produits</h1>
-    <c:if test="${sessionScope.utilisateur.admin}">
-        <a class="bouton" href="<c:url value='/produits?action=nouveau'/>">+ Nouveau produit</a>
-    </c:if>
+    <a class="bouton" href="<c:url value='/produits?action=nouveau'/>">+ Nouveau produit</a>
 </div>
 
 <div class="outils">
@@ -79,9 +77,7 @@
                     <td><%@ include file="/WEB-INF/jsp/fragments/stock.jspf" %></td>
                     <td class="actions">
                         <%@ include file="/WEB-INF/jsp/fragments/bouton-panier.jspf" %>
-                        <c:if test="${sessionScope.utilisateur.admin}">
-                            <a href="<c:url value='/produits?action=modifier&id=${p.id}'/>">Modifier</a>
-                        </c:if>
+                        <a href="<c:url value='/produits?action=modifier&id=${p.id}'/>">Modifier</a>
                     </td>
                 </tr>
             </c:forEach>

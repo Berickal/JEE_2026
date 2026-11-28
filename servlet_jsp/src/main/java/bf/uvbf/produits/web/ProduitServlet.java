@@ -2,7 +2,6 @@ package bf.uvbf.produits.web;
 
 import bf.uvbf.produits.model.Produit;
 import bf.uvbf.produits.model.ProduitService;
-import bf.uvbf.produits.model.Utilisateur;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
@@ -24,10 +23,13 @@ import java.util.concurrent.atomic.AtomicLong;
  *
  *   GET  /produits                     → liste (recherche : ?q=...)
  *   GET  /produits?action=detail&id=3  → fiche produit
- *   GET  /produits?action=nouveau      → formulaire de création   (admin)
- *   GET  /produits?action=modifier&id= → formulaire de modification (admin)
- *   POST /produits  action=enregistrer → création / modification   (admin)
- *   POST /produits  action=supprimer   → suppression               (admin)
+ *   GET  /produits?action=nouveau      → formulaire de création
+ *   GET  /produits?action=modifier&id= → formulaire de modification
+ *   POST /produits  action=enregistrer → création / modification
+ *   POST /produits  action=supprimer   → suppression
+ *
+ * Pas de gestion des utilisateurs : tout visiteur peut modifier le catalogue.
+ * La protection de ces actions est le sujet de la Partie 7 (sécurité).
  */
 public class ProduitServlet extends HttpServlet {
 
@@ -68,12 +70,10 @@ public class ProduitServlet extends HttpServlet {
         switch (action) {
             case "detail" -> detail(req, resp);
             case "nouveau" -> {
-                if (!estAdmin(req, resp)) return;
                 req.setAttribute("produit", new Produit());
                 formulaire(req, resp);
             }
             case "modifier" -> {
-                if (!estAdmin(req, resp)) return;
                 Optional<Produit> p = service.trouver(lireId(req));
                 if (p.isEmpty()) {
                     resp.sendError(HttpServletResponse.SC_NOT_FOUND, "Produit introuvable");
@@ -89,8 +89,6 @@ public class ProduitServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        if (!estAdmin(req, resp)) return;
-
         String action = req.getParameter("action");
         if ("supprimer".equals(action)) {
             long id = lireId(req);
@@ -181,23 +179,5 @@ public class ProduitServlet extends HttpServlet {
         } catch (NumberFormatException e) {
             return 0;
         }
-    }
-
-    /**
-     * Vérifie que l'utilisateur en session est administrateur.
-     * (La sécurité déclarative sera vue en Partie 7 ; ici, contrôle « à la main ».)
-     */
-    private boolean estAdmin(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        Utilisateur u = Vues.utilisateur(req);
-        if (u == null) {
-            Vues.flash(req, "Connectez-vous pour gérer le catalogue.");
-            Vues.rediriger(req, resp, "/connexion");
-            return false;
-        }
-        if (!u.isAdmin()) {
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN, "Réservé aux administrateurs");
-            return false;
-        }
-        return true;
     }
 }

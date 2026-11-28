@@ -12,12 +12,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><c:out value="${titre}"/> — Gestion de produits</title>
+    <title><c:out value="${titre}"/> Gestion de produits</title>
     <link rel="stylesheet" href="<c:url value='/resources/css/style.css'/>">
 </head>
 <body>
 <header class="barre">
-    <a class="marque" href="<c:url value='/produits'/>">UVBF <span>Produits</span></a>
+    <a class="marque" href="<c:url value='/produits'/>">Gouns <span>Produits</span></a>
     <nav>
         <a href="<c:url value='/produits'/>">Catalogue</a>
         <a href="<c:url value='/panier'/>">Panier
@@ -25,20 +25,6 @@
             <jsp:include page="/WEB-INF/jsp/fragments/panier-resume.jsp"/></a>
         <a href="<c:url value='/demos'/>">Démos du cours</a>
     </nav>
-    <div class="compte">
-        <c:choose>
-            <c:when test="${not empty sessionScope.utilisateur}">
-                <span><c:out value="${sessionScope.utilisateur.nomComplet}"/>
-                    <small>(${sessionScope.utilisateur.role})</small></span>
-                <form method="post" action="<c:url value='/deconnexion'/>">
-                    <button class="lien">Déconnexion</button>
-                </form>
-            </c:when>
-            <c:otherwise>
-                <a class="bouton" href="<c:url value='/connexion'/>">Connexion</a>
-            </c:otherwise>
-        </c:choose>
-    </div>
 </header>
 <main>
     <%-- Message « flash » : affiché une fois puis supprimé de la session --%>

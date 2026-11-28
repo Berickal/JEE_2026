@@ -26,7 +26,7 @@
             for (Produit p : produits) {
                 if (p.getStock() > 0) {
         %>
-            <li><%= p.getNom() %> — <%= p.getPrix() %> FCFA</li>
+            <li><%= p.getNom() %> : <%= p.getPrix() %> FCFA</li>
         <%
                 }
             }
@@ -44,7 +44,7 @@
         <ul>
             <c:forEach var="p" items="${produits}">
                 <c:if test="${p.stock > 0}">
-                    <li><c:out value="${p.nom}"/> — <fmt:formatNumber value="${p.prix}"/> FCFA</li>
+                    <li><c:out value="${p.nom}"/> : <fmt:formatNumber value="${p.prix}"/> FCFA</li>
                 </c:if>
             </c:forEach>
         </ul>

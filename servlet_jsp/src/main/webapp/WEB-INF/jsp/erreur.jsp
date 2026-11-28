@@ -12,7 +12,6 @@
     <h1 class="gros">${code}</h1>
     <p>
         <c:choose>
-            <c:when test="${code == 403}">Accès refusé : cette action est réservée aux administrateurs.</c:when>
             <c:when test="${code == 404}">La page ou le produit demandé n'existe pas.</c:when>
             <c:otherwise>Une erreur interne est survenue.</c:otherwise>
         </c:choose>

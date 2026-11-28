@@ -2,7 +2,6 @@ package bf.uvbf.produits.web;
 
 import bf.uvbf.produits.model.Produit;
 import bf.uvbf.produits.model.ProduitService;
-import bf.uvbf.produits.model.Utilisateur;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,9 +19,9 @@ import java.util.Optional;
  *
  *   GET    /api/produits        200 + liste JSON
  *   GET    /api/produits/3      200 + produit, ou 404
- *   POST   /api/produits        201 Created + en-tête Location       (admin)
- *   PUT    /api/produits/3      200 (modifie stock et/ou prix)       (admin)
- *   DELETE /api/produits/3      204 No Content                       (admin)
+ *   POST   /api/produits        201 Created + en-tête Location, ou 400
+ *   PUT    /api/produits/3      200 (modifie stock et/ou prix), 400 ou 404
+ *   DELETE /api/produits/3      204 No Content, ou 404
  *   HEAD / OPTIONS              gérés automatiquement par HttpServlet
  *
  * Les formulaires HTML ne savent envoyer que GET et POST : on teste avec curl ou Postman
@@ -58,7 +57,6 @@ public class ApiProduitServlet extends HttpServlet {
     /** Création à partir de paramètres de formulaire (application/x-www-form-urlencoded). */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        if (!autorise(req, resp)) return;
         ProduitService service = Vues.service(getServletContext());
         Map<String, String> erreurs = new HashMap<>();
         Produit p = service.valider(req.getParameter("nom"), req.getParameter("description"),
@@ -78,7 +76,6 @@ public class ApiProduitServlet extends HttpServlet {
      */
     @Override
     protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        if (!autorise(req, resp)) return;
         Optional<Produit> trouve = produitCible(req, resp);
         if (trouve.isEmpty()) return;
         Produit p = trouve.get();
@@ -102,7 +99,6 @@ public class ApiProduitServlet extends HttpServlet {
 
     @Override
     protected void doDelete(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        if (!autorise(req, resp)) return;
         Optional<Produit> p = produitCible(req, resp);
         if (p.isEmpty()) return;
         Vues.service(getServletContext()).supprimer(p.get().getId());
@@ -127,19 +123,6 @@ public class ApiProduitServlet extends HttpServlet {
         Optional<Produit> p = id == null ? Optional.empty() : Vues.service(getServletContext()).trouver(id);
         if (p.isEmpty()) erreur(resp, HttpServletResponse.SC_NOT_FOUND, "Produit introuvable");
         return p;
-    }
-
-    private boolean autorise(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        Utilisateur u = Vues.utilisateur(req);
-        if (u == null) {
-            erreur(resp, HttpServletResponse.SC_UNAUTHORIZED, "Connexion requise");      // 401
-            return false;
-        }
-        if (!u.isAdmin()) {
-            erreur(resp, HttpServletResponse.SC_FORBIDDEN, "Réservé aux administrateurs"); // 403
-            return false;
-        }
-        return true;
     }
 
     private void envoyer(HttpServletResponse resp, int statut, String json) throws IOException {

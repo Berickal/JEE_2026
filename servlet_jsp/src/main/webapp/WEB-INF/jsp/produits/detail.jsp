@@ -25,15 +25,13 @@
             </form>
         </c:if>
 
-        <c:if test="${sessionScope.utilisateur.admin}">
-            <a class="bouton secondaire" href="<c:url value='/produits?action=modifier&id=${p.id}'/>">Modifier</a>
-            <form method="post" action="<c:url value='/produits'/>" class="en-ligne"
-                  onsubmit="return confirm('Supprimer ce produit ?');">
-                <input type="hidden" name="action" value="supprimer">
-                <input type="hidden" name="id" value="${p.id}">
-                <button class="danger">Supprimer</button>
-            </form>
-        </c:if>
+        <a class="bouton secondaire" href="<c:url value='/produits?action=modifier&id=${p.id}'/>">Modifier</a>
+        <form method="post" action="<c:url value='/produits'/>" class="en-ligne"
+              onsubmit="return confirm('Supprimer ce produit ?');">
+            <input type="hidden" name="action" value="supprimer">
+            <input type="hidden" name="id" value="${p.id}">
+            <button class="danger">Supprimer</button>
+        </form>
     </div>
 </article>
 

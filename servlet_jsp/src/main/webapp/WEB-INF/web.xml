@@ -64,10 +64,6 @@
 
     <!-- Pages d'erreur : une JSP avec isErrorPage="true" -->
     <error-page>
-        <error-code>403</error-code>
-        <location>/WEB-INF/jsp/erreur.jsp</location>
-    </error-page>
-    <error-page>
         <error-code>404</error-code>
         <location>/WEB-INF/jsp/erreur.jsp</location>
     </error-page>

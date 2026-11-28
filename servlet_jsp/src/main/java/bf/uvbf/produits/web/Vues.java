@@ -1,12 +1,10 @@
 package bf.uvbf.produits.web;
 
 import bf.uvbf.produits.model.ProduitService;
-import bf.uvbf.produits.model.Utilisateur;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
@@ -17,8 +15,6 @@ public final class Vues {
 
     /** Nom de l'attribut (portée application) qui contient le service métier. */
     public static final String SERVICE = "produitService";
-    /** Nom de l'attribut (portée session) qui contient l'utilisateur connecté. */
-    public static final String UTILISATEUR = "utilisateur";
     /** Message affiché une seule fois après une redirection (pattern « flash »). */
     public static final String FLASH = "flash";
 
@@ -48,11 +44,5 @@ public final class Vues {
 
     public static ProduitService service(ServletContext ctx) {
         return (ProduitService) ctx.getAttribute(SERVICE);
-    }
-
-    /** getSession(false) : renvoie la session existante SANS en créer une nouvelle. */
-    public static Utilisateur utilisateur(HttpServletRequest req) {
-        HttpSession session = req.getSession(false);
-        return session == null ? null : (Utilisateur) session.getAttribute(UTILISATEUR);
     }
 }

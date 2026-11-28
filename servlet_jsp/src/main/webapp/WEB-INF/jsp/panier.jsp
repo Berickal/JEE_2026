@@ -42,11 +42,32 @@
     </c:otherwise>
 </c:choose>
 
-<p class="note">
-    Le panier est stocké <strong>côté serveur</strong> dans la session (<code>HttpSession</code>).
-    Seul l'identifiant de session circule, dans le cookie <code>JSESSIONID</code>
-    = <code>${pageContext.session.id}</code>. Il expire après
-    <fmt:formatNumber value="${pageContext.session.maxInactiveInterval / 60}" maxFractionDigits="0"/> minutes d'inactivité.
-</p>
+<section class="encadre">
+    <h2>Ma session</h2>
+    <p class="note">
+        Le panier est stocké <strong>côté serveur</strong> dans la session (<code>HttpSession</code>).
+        Seul l'identifiant de session circule entre le navigateur et le serveur, dans le cookie
+        <code>JSESSIONID</code>.
+    </p>
+    <table class="tableau">
+        <thead><tr><th>Information</th><th>Méthode de <code>HttpSession</code></th><th>Valeur</th></tr></thead>
+        <tbody>
+        <tr><td>Identifiant</td><td><code>getId()</code></td><td><code>${pageContext.session.id}</code></td></tr>
+        <tr><td>Création</td><td><code>getCreationTime()</code></td>
+            <td><fmt:formatDate value="${sessionCreation}" pattern="dd/MM/yyyy HH:mm:ss"/></td></tr>
+        <tr><td>Dernier accès</td><td><code>getLastAccessedTime()</code></td>
+            <td><fmt:formatDate value="${sessionDernierAcces}" pattern="dd/MM/yyyy HH:mm:ss"/></td></tr>
+        <tr><td>Expiration</td><td><code>getMaxInactiveInterval()</code></td>
+            <td><fmt:formatNumber value="${pageContext.session.maxInactiveInterval / 60}" maxFractionDigits="0"/> minutes d'inactivité</td></tr>
+        </tbody>
+    </table>
+    <p></p>
+    <form method="post" action="<c:url value='/panier'/>">
+        <input type="hidden" name="action" value="terminer">
+        <button class="danger">Terminer la session</button>
+    </form>
+    <p class="note">« Terminer la session » appelle <code>invalidate()</code> : le panier disparaît
+        et l'identifiant change. C'est le mécanisme utilisé pour une déconnexion.</p>
+</section>
 
 <%@ include file="/WEB-INF/jsp/fragments/pied.jspf" %>
